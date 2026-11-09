@@ -1,0 +1,40 @@
+# tuff verification
+
+Verified on 9 November 2026 using the production Vite build and installed desktop Google Chrome, with mobile viewport/touch emulation.
+
+| Check | Result |
+| --- | --- |
+| TypeScript and production build | Passed |
+| 50 Word Search + 50 Sudoku; unique stable IDs | Passed |
+| Each game has 15 Easy, 20 Medium, 15 Hard levels | Passed |
+| Word Search grid sizes and word counts by tier | Passed |
+| Every listed word occurs exactly once across eight directions | Passed |
+| Endpoint selection in both directions | Passed |
+| 50 Sudoku boards, each with exactly one solution | Passed |
+| Sudoku deduction traces preserve the unique solution | Passed |
+| Easy solved by naked singles | 15/15 |
+| Medium needs hidden singles; locked candidates introduced | 20/20 hidden singles; 1 includes locked candidates |
+| Hard cannot finish using only Easy/Medium techniques | 15/15; all require pairs; 2 also use triples; 1 also uses X-Wing |
+| No Sudoku duplicates under rotations, reflections, or digit relabeling | Passed |
+| All levels selectable; filters and progress | Passed |
+| Sudoku notes, undo, erase, conflicts, immutable givens | Passed |
+| Both games complete through actual UI interactions | Passed |
+| Next Level transitions 15→16, 35→36, 50→picker | Passed for both games |
+| Replay retains completion record | Passed |
+| Saves isolate puzzles and survive reload | Passed |
+| Offline readiness waits for full asset cache | Passed |
+| Offline reopen and play previously unopened puzzles in both games | Passed |
+| Offline moves survive closing and reopening | Passed |
+| Full Chrome shutdown and offline restart preserve cached puzzles and notes | Passed |
+| App update replaces cache while retaining player saves | Passed with two service-worker releases |
+| Largest Word Search at 320px width, actual emulated touch swipe | Passed; no horizontal overflow |
+| Mobile and desktop screenshot inspection | Passed; removed floating tabs from game screens to keep controls clear |
+| Physical Android install, launcher and real-device swipes | Not run: no physical phone available |
+| Live Vercel production URL / manifest / service worker / launcher icons | Passed: HTTP 200 at https://tuff-zeta.vercel.app |
+| Live production gameplay, tier transitions, saves, offline touch play, full browser restart | All 5 production browser tests passed |
+
+Production deployment: `dpl_9hJ5DkfxsRzfvdzJwR5EDtjZbPQZ`, status **Ready**, project `tuff` in `prince's projects`, verified CLI user `princecubero`. Vite preset, `npm run build`, output `dist`. Published 9 November 2026. Stable URL: https://tuff-zeta.vercel.app.
+
+Commands: `npm test`, `npm run build`, `npm run test:e2e`. On this machine use `npm.cmd` because PowerShell blocks the `npm.ps1` alias. Browser tests use the installed Chrome channel; no separate browser download is needed.
+
+The app is static: no server API, account system, cloud database, environment variables, or remote gameplay dependencies. Sudoku proof traces are kept in source for review but are not needed at runtime. All game content and essential assets are included in the offline cache.
