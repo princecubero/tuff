@@ -21,7 +21,8 @@ Verified on 9 November 2026 using the production Vite build and installed deskto
 | Both games complete through actual UI interactions | Passed |
 | Next Level transitions 15→16, 35→36, 50→picker | Passed for both games |
 | Replay retains completion record | Passed |
-| Completion heading and Next Level immediately visible at 320 × 568 | Passed for both games, with keyboard focus on Next Level |
+| Next Level stays at the top-right during play and after solving | Passed for both games; advancing unfinished puzzles retains their in-progress state |
+| Solve automatically scrolls down to the lower completion panel at 320 × 568 | Passed for both games, with keyboard focus on the lower Next Level button |
 | Green completed cards and checkmarks persist after reload and replay | Passed for both games; in-progress cards use amber |
 | Undo after solving cannot remove the completion record | Passed |
 | Final Word Search touch does not activate new completion buttons | Passed through full solves and tier-boundary navigation |

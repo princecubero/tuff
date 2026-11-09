@@ -28,7 +28,7 @@ Browser tests use the installed Google Chrome and start the production preview o
 - Word Search: swipe a straight path or tap both endpoints. Both directions are accepted. Keyboard users can focus letter buttons and activate endpoints with Enter or Space.
 - Sudoku: select a cell, then use the number pad or keyboard numbers. Notes toggles pencil marks; Undo reverses moves during the current session; Erase clears a cell. Arrow keys change the selection; N toggles notes.
 - Replay resets the current board while preserving the completion record. Next Level advances through tier boundaries, returning to the picker after level 50.
-- Solving either game immediately brings a **Level complete!** panel and **Next Level** button into view. Completed levels have green cards and checkmarks; puzzles in progress are amber. These marks survive reloads and replays.
+- **Next Level** stays at the top-right while playing. You can move on without marking an unfinished puzzle complete. Solving either game automatically scrolls down to a **Level complete!** panel and a second **Next Level** button below the puzzle. Completed levels have green cards and checkmarks; puzzles in progress are amber. These marks survive reloads and replays.
 
 ## Install on Android
 

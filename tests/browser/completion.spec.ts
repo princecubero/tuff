@@ -3,7 +3,7 @@ import words from '../../src/data/words.json' with {type:'json'};
 import sudokus from '../../src/data/sudoku.json' with {type:'json'};
 
 for(const game of ['words','sudoku'] as const){
- test(`${game}: completion and Next Level immediately visible, green records survive reload and replay`,async({page})=>{
+ test(`${game}: top-right Next Level, scroll down on solve, persistent green completed tiles`,async({page})=>{
   await page.setViewportSize({width:320,height:568});
   await page.goto('/');
   const puzzle=game==='words'?words[0]:sudokus[0];
@@ -11,6 +11,14 @@ for(const game of ['words','sudoku'] as const){
   const saved={found:game==='words'?words[0].words.slice(0,-1):[],entries:game==='sudoku'?sudokus[0].solution.map((n,i)=>sudokus[0].board[i]||i===empty?0:n):Array(81).fill(0),notes:Array.from({length:81},()=>[]),completed:false,started:true,wins:0};
   await page.evaluate(({id,saved})=>localStorage.setItem(`tuff:v1:${id}`,JSON.stringify(saved)),{id:puzzle.id,saved});
   await page.locator(`[data-game="${game}"]`).click();
+  await expect(page.locator('[data-level="1"]')).toHaveClass(/in-progress/);
+  await page.locator('[data-level="1"]').click();
+  const topNext=page.locator('.puzzle-top .top-next');
+  await expect(topNext).toBeInViewport({ratio:1});
+  expect((await topNext.boundingBox())!.x).toBeGreaterThan(160);
+  await topNext.click();
+  await expect(page.locator('.puzzle-top')).toContainText('Level 2 / 50');
+  await page.locator('.puzzle-top [data-action="picker"]').click();
   await expect(page.locator('[data-level="1"]')).toHaveClass(/in-progress/);
   await page.locator('[data-level="1"]').click();
   if(game==='words'){
@@ -22,9 +30,15 @@ for(const game of ['words','sudoku'] as const){
    await page.locator(`[data-number="${sudokus[0].solution[empty]}"]`).click();
   }
   await expect(page.getByRole('heading',{name:'Level 1 complete!'})).toBeInViewport();
-  const next=page.getByRole('button',{name:'Next Level →',exact:true});
-  await expect(next).toBeInViewport();
+  const next=page.locator('.win').getByRole('button',{name:'Next Level →',exact:true});
+  await expect(next).toBeInViewport({ratio:1});
   await expect(next).toBeFocused();
+  await expect(topNext).toBeInViewport({ratio:1});
+  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeGreaterThan(300);
+  const completion=await page.locator('.win').boundingBox();
+  const puzzleBoard=await page.locator('.puzzle-layout').boundingBox();
+  expect(completion!.y).toBeGreaterThan(puzzleBoard!.y+puzzleBoard!.height);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
   await expect(page.locator('.win')).toContainText('1 of 50');
   await page.screenshot({path:`test-results/${game}-completion-320.png`});
   if(game==='sudoku'){

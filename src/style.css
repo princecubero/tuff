@@ -5,7 +5,7 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .playing~nav{display:none}
 
-/* Keep the reward and next action visible as soon as a puzzle is solved. */
+/* Scroll to the reward below the board after a solve. */
 .win{max-width:560px;margin:24px auto 30px;padding:28px 24px 18px;background:#e3f1dd;border:2px solid #7aa16b;box-shadow:0 8px 24px #466b3310;scroll-margin-top:18px}
 .win-check{width:56px;height:56px;margin:0 auto 14px;display:grid;place-items:center;border-radius:50%;background:#3e713d;color:#fff;font-size:32px;font-weight:700}
 .win .eyebrow{color:#45653c;letter-spacing:1.5px}.win h2{font-size:30px;letter-spacing:-1px;margin:9px 0}.win p{font-size:13px;color:#48613f;line-height:1.6;margin:8px 0 20px}
@@ -14,3 +14,6 @@
 .level-legend{display:flex;gap:20px;flex-wrap:wrap;margin:0 0 18px;color:#6b7365;font-size:11px}.level-legend>span{display:flex;align-items:center;gap:7px}.level-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}.legend-done{background:#588c4c}.legend-started{background:#c49c42}.legend-new{background:#d5d8ce}
 .level-status{font-size:10px;font-weight:600;line-height:1.4;color:#7e8675}.level-card.completed{background:#e1efd9;border:2px solid #7ba36a;padding:19px 15px}.level-card.completed:hover{background:#d4e7c9;border-color:#4b7f3e}.completed .level-num{width:38px;height:38px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:#477b3e;color:#fff;font-size:16px;letter-spacing:0}.completed .level-status{color:#315c28}.completed .level-end{color:#315c28;background:#c6dfb7}.completed .level-info small{color:#65765b}.level-card.in-progress{background:#fff6de;border-color:#d5b56c}.in-progress .level-status{color:#87651e}
 @media(max-width:700px){.win{margin:20px auto 24px;padding:22px 16px 12px;scroll-margin-top:12px}.win h2{font-size:26px}.win-check{width:48px;height:48px;font-size:28px;margin-bottom:12px}.win p{font-size:12px}.level-legend{font-size:10px;gap:15px}.level-card.completed{padding:13px 10px}.completed .level-num{width:29px;height:29px;font-size:13px}.level-status{font-size:10px}.level-info{gap:5px;min-width:0}}
+.puzzle-top{position:sticky;top:0;z-index:4;gap:8px;background:#f8f7f3;padding:10px 0;border-bottom:1px solid var(--line)}
+.puzzle-top .top-next{margin-left:auto;white-space:nowrap;min-height:44px;padding:12px 18px;font-weight:600}.puzzle-top .back{min-height:44px;white-space:nowrap}.puzzle-top .pill{white-space:nowrap}.puzzle-replay{text-align:center}.puzzle-replay button{min-height:44px}.win{scroll-margin-top:88px}
+@media(max-width:700px){.puzzle-top .top-next{font-size:11px;padding:12px 13px}.puzzle-top .pill{font-size:8px;letter-spacing:.4px;padding:7px}.puzzle-top .back{font-size:11px}.win{scroll-margin-top:82px}}
