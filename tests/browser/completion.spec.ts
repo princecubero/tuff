@@ -17,7 +17,7 @@ for(const game of ['words','sudoku'] as const){
   await expect(topNext).toBeInViewport({ratio:1});
   expect((await topNext.boundingBox())!.x).toBeGreaterThan(160);
   await topNext.click();
-  await expect(page.locator('.puzzle-top')).toContainText('Level 2 / 50');
+  await expect(page.locator('.puzzle-top')).toContainText('Level 2 / 100');
   await page.locator('.puzzle-top [data-action="picker"]').click();
   await expect(page.locator('[data-level="1"]')).toHaveClass(/in-progress/);
   await page.locator('[data-level="1"]').click();
@@ -39,7 +39,7 @@ for(const game of ['words','sudoku'] as const){
   const puzzleBoard=await page.locator('.puzzle-layout').boundingBox();
   expect(completion!.y).toBeGreaterThan(puzzleBoard!.y+puzzleBoard!.height);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
-  await expect(page.locator('.win')).toContainText('1 of 50');
+  await expect(page.locator('.win')).toContainText('1 of 100');
   await page.screenshot({path:`test-results/${game}-completion-320.png`});
   if(game==='sudoku'){
    await page.locator('[data-action="undo"]').click();
@@ -57,7 +57,7 @@ for(const game of ['words','sudoku'] as const){
   await expect(done).toHaveClass(/completed/);
   await done.click();
   await next.click();
-  await expect(page.locator('.puzzle-top')).toContainText('Level 2 / 50');
+  await expect(page.locator('.puzzle-top')).toContainText('Level 2 / 100');
   await page.locator('.puzzle-top [data-action="picker"]').click();
   await done.click();
   await page.locator('[data-action="replay"]').click();

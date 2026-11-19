@@ -1,5 +1,16 @@
 # tuff verification
 
+## Floor plans and second collections: v1.2.0
+
+- 300 playable puzzles: 100 Word Searches, 100 Sudoku boards, 50 floor-plan mysteries, 50 cryptograms. Collection 2 repeats the 15 Easy / 20 Medium / 15 Hard progression at levels 51–100.
+- The original words, Sudoku boards, deduction certificates and cryptogram content are unchanged. New mysteries use `mg-*`; legacy `mm-*` records remain untouched and do not mark new cases complete.
+- All 50 floor plans have a single solution verified by a constraint solver: legal furniture, all clues, one person per row/column, no empty room, and exactly two people in the victim’s room. Furniture and portraits use original SVG artwork. Map size increases from 6×6 to 8×8 to 9×9.
+- Every added word appears exactly once. Every added Sudoku has one solution and the expected logical grade, with no symmetry/digit-renaming duplicate across both collections.
+- Bulk paste and CSV/Goodreads imports handle quoted commas, escaped quotes, multiline reviews, BOM/CRLF, shelves, ratings, pages, finished dates, duplicate title/author pairs, and invalid rows. Preview makes no storage changes. Import adds all accepted rows in one save. Unknown finished dates remain blank.
+- Browser checks cover map placement, selector, hints, removal, incomplete and wrong accusations, partial-save resume, completed green tiles, replay, final-level navigation, both new collection tier boundaries, CSV file selection, duplicate preview, existing books retained, and offline reopen.
+- Upgrade verification loaded the previous production build, saved completed words and Sudoku entries/notes, and retained book-library, cryptogram and legacy story records. The new build was installed at the same origin, Chrome closed completely, and reopened offline. The saved values stayed byte-for-byte identical.
+- TypeScript/build and all 14 unit tests pass. The complete 14-test browser suite passed; after final mobile-control and unpublished-content refinements, seven affected browser tests (including the new selector test) were rerun. Mobile layout checks include 320px without horizontal overflow. Physical Android testing remains unrun.
+
 ## Expansion: 20 November 2026
 
 - 200 bundled puzzles: the original 50 Word Search and 50 Sudoku puzzles, plus 50 short fictional murder cases and 50 original substitution cryptograms. Existing puzzle data and stable IDs are unchanged.

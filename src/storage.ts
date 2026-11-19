@@ -1,4 +1,4 @@
-export type Save={found:string[];entries:number[];notes:number[][];completed:boolean;finishedAt?:string;started:boolean;wins:number;mapping?:Record<string,string>;selectedCipher?:string;hintsUsed?:number;accusation?:string;caseSolved?:boolean;lastWrong?:boolean;hint?:boolean};
+export type Save={found:string[];entries:number[];notes:number[][];completed:boolean;finishedAt?:string;started:boolean;wins:number;mapping?:Record<string,string>;selectedCipher?:string;hintsUsed?:number;accusation?:string;caseSolved?:boolean;lastWrong?:boolean;hint?:boolean;placements?:number[];selectedPerson?:number};
 export const fresh=():Save=>({found:[],entries:Array(81).fill(0),notes:Array.from({length:81},()=>[]),completed:false,started:false,wins:0});
 export interface StorageLike{getItem(key:string):string|null;setItem(key:string,value:string):void}
 export function readSave(storage:StorageLike,id:string):Save{
@@ -7,4 +7,4 @@ export function readSave(storage:StorageLike,id:string):Save{
 export function writeSave(storage:StorageLike,id:string,save:Save){storage.setItem(`tuff:v1:${id}`,JSON.stringify(save));}
 export function replay(save:Save):Save{return {...fresh(),completed:save.completed,finishedAt:save.finishedAt,wins:save.wins,started:true};}
 export function complete(save:Save):Save{return {...save,completed:true,finishedAt:save.finishedAt||new Date().toISOString(),wins:save.wins+1};}
-export const nextLevel=(level:number)=>level<50?level+1:null;
+export const nextLevel=(level:number,total=50)=>level<total?level+1:null;
