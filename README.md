@@ -2,7 +2,7 @@
 
 Live production app: https://tuff-zeta.vercel.app
 
-A mobile-first, offline Word Search and Sudoku app. Built with Vite, TypeScript, HTML, and CSS. All 100 finished puzzles ship in the app bundle. No account, backend, API keys, database, or environment variables.
+A mobile-first offline puzzle app and personal book tracker. Built with Vite, TypeScript, HTML, and CSS. All 200 puzzles ship locally: 50 Word Searches, 50 Sudoku boards, 50 short murder mysteries, and 50 cryptograms. No account, backend, API keys, database, or environment variables.
 
 ## Run locally
 
@@ -24,11 +24,21 @@ Browser tests use the installed Google Chrome and start the production preview o
 
 ## Play
 
-- Select either game, then any of its 50 unlocked levels. Easy: 1–15; Medium: 16–35; Hard: 36–50.
+- Select any of the four games, then any of its 50 unlocked levels. Easy: 1–15; Medium: 16–35; Hard: 36–50.
 - Word Search: swipe a straight path or tap both endpoints. Both directions are accepted. Keyboard users can focus letter buttons and activate endpoints with Enter or Space.
 - Sudoku: select a cell, then use the number pad or keyboard numbers. Notes toggles pencil marks; Undo reverses moves during the current session; Erase clears a cell. Arrow keys change the selection; N toggles notes.
+- Murder Mystery: read the evidence and suspect records, select a suspect, then identify the killer. Wrong answers allow another attempt. Hints and the case explanation help you check your reasoning. Cases are short fictional, non-graphic investigations. Later tiers increase the suspect count and add irrelevant details; they are not graded by a formal detective-solving scale.
+- Cryptogram: select a coded letter and use the letter pad or keyboard to assign its decoded letter. Repeated letters update together. Each answer letter maps to one coded letter. Hints reveal one mapping; completing the original message solves the level automatically. Later tiers use longer messages.
 - Replay resets the current board while preserving the completion record. Next Level advances through tier boundaries, returning to the picker after level 50.
-- **Next Level** stays at the top-right while playing. You can move on without marking an unfinished puzzle complete. Solving either game automatically scrolls down to a **Level complete!** panel and a second **Next Level** button below the puzzle. Completed levels have green cards and checkmarks; puzzles in progress are amber. These marks survive reloads and replays.
+- **Next Level** stays at the top-right while playing. You can move on without marking an unfinished puzzle complete. Solving any game automatically scrolls down to a **Level complete!** panel and a second **Next Level** button below the puzzle. Completed levels have green cards and checkmarks; puzzles in progress are amber. These marks survive reloads and replays.
+
+## Books
+
+Open **Books** in the bottom navigation or **My books** on the home screen. Add titles and authors manually; organize them into **Want to read**, **Reading**, and **Finished**. Edit pages read, total pages, a 1–5 star rating, personal notes, and a finished date. The yearly goal counts books on the Finished shelf whose finished date is in the current year. Marking a book finished fills its page count when a total is known. Search by title or author. Delete requires a second confirmation. All library features work offline.
+
+## Existing saves
+
+Word Search and Sudoku puzzle content and IDs remain unchanged. Their existing `tuff:v1:ws-…` and `tuff:v1:su-…` keys are preserved. New games use `mm-…` and `cg-…` IDs; the library uses its own `tuff:library:v1` key. App updates replace only app caches, never localStorage. Open the same production hostname in the same browser/profile to retain existing progress; do not clear site data to update. The upgrade browser test exercises the currently published app upgrading to the new build with completed words, Sudoku entries, and pencil marks intact.
 
 ## Install on Android
 
@@ -43,6 +53,10 @@ Progress belongs to the current browser profile/device and origin. Clearing site
 
 - `src/rules/words.ts`: straight-line selection, reverse matching, eight-direction occurrence verification.
 - `src/rules/sudoku.ts`: conflicts, independent backtracking solution count, logical solver, symmetry/digit normalization.
+- `src/rules/cryptogram.ts`: letter mapping, collision handling, decoding, and completion.
+- `src/data/new-puzzles.ts`: 50 fixed mystery scenarios with evidence and unique suspects, and 50 original messages with deterministic substitution ciphers.
+- `src/extra-games.ts`, `src/features.css`: new puzzle screens and responsive styling.
+- `src/books.ts`: local library records, page normalization, yearly goals, safe text rendering, and book editor.
 - `src/data/`: fixed puzzle IDs, boards, solutions, word paths, and Sudoku deduction certificates.
 - `src/storage.ts`: versioned per-puzzle localStorage records. Entries, notes, found words, replay-safe completion records.
 - `src/main.ts` / `src/style.css`: interface and touch/keyboard controls.

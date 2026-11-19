@@ -1,4 +1,4 @@
-export type Save={found:string[];entries:number[];notes:number[][];completed:boolean;finishedAt?:string;started:boolean;wins:number};
+export type Save={found:string[];entries:number[];notes:number[][];completed:boolean;finishedAt?:string;started:boolean;wins:number;mapping?:Record<string,string>;selectedCipher?:string;hintsUsed?:number;accusation?:string;caseSolved?:boolean;lastWrong?:boolean;hint?:boolean};
 export const fresh=():Save=>({found:[],entries:Array(81).fill(0),notes:Array.from({length:81},()=>[]),completed:false,started:false,wins:0});
 export interface StorageLike{getItem(key:string):string|null;setItem(key:string,value:string):void}
 export function readSave(storage:StorageLike,id:string):Save{

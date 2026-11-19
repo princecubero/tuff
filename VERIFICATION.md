@@ -1,5 +1,19 @@
 # tuff verification
 
+## Expansion: 20 November 2026
+
+- 200 bundled puzzles: the original 50 Word Search and 50 Sudoku puzzles, plus 50 short fictional murder cases and 50 original substitution cryptograms. Existing puzzle data and stable IDs are unchanged.
+- New content checks cover unique IDs, exact 15/20/15 tier counts, one evidence-matching suspect per case, cipher bijections, no self-mapped letters, and exact decoded messages.
+- Browser checks cover new-game completion, wrong accusations, hints, save/resume, replay, tier boundaries, level 50, and offline play. Completed tiles and Next Level use the existing flow.
+- Book checks cover adding/editing titles and authors, three shelves, page progress, finished dates, star ratings, notes, yearly goals, search, deletion confirmation, escaped text, and offline reopen.
+- Existing Word Search and Sudoku saves remained byte-for-byte unchanged while using the new features.
+- A separate installation-upgrade test loaded the previous live production app, solved Word Search level 1, entered Sudoku level 2 digits and pencil marks, installed this new build at the same origin, fully closed Chrome, and reopened offline. All original saves and their visible states survived.
+- Desktop Chrome tests include 320px mobile emulation and screenshots. Physical Android testing remains unrun.
+- New storage: `tuff:v1:mm-*`, `tuff:v1:cg-*`, and `tuff:library:v1`. No storage migration, reset, or clearing is performed.
+- Final checks: 11 rule/data tests passed; TypeScript and production build passed; all 12 browser tests passed, including the previous-live-app upgrade test.
+
+The earlier verification below records the original 100-puzzle release.
+
 Verified on 9 November 2026 using the production Vite build and installed desktop Google Chrome, with mobile viewport/touch emulation.
 
 | Check | Result |
