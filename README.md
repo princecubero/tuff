@@ -4,6 +4,59 @@ Live production app: https://tuff-zeta.vercel.app
 
 A mobile-first offline puzzle app and personal book tracker. Built with Vite, TypeScript, HTML, and CSS. All 300 puzzles ship locally: 100 Word Searches, 100 Sudoku boards, 50 floor-plan murder mysteries, and 50 cryptograms. No account, backend, API keys, database, or environment variables.
 
+## Engineering overview
+
+Tuff is a TypeScript progressive web application combining algorithmic puzzle generation, interactive gameplay, and persistent offline data. Its current playable catalog contains **300 puzzles across four game types**: 100 Word Searches, 100 Sudoku boards, 50 floor-plan mysteries, and 50 cryptograms. The reading library adds local book tracking and preview-based bulk imports.
+
+### Technical highlights
+
+- **Custom puzzle solvers:** Sudoku uses a backtracking solution counter and a separate logical solver with six deduction techniques: naked singles, hidden singles, locked candidates, naked pairs, naked triples, and X-Wing. Floor-plan mysteries use constraint search over furniture, rooms, relative positions, and row/column occupancy. See [Sudoku rules](src/rules/sudoku.ts) and [floor-plan rules](src/rules/floorplan.ts).
+- **Reproducible content generation:** Seeded generators create fixed collections with stable puzzle IDs. Sudoku canonicalization rejects duplicates under square rotations, reflections, and digit relabeling; it does not claim to cover every possible Sudoku equivalence. See [generation](scripts/generate.ts) and [second-collection generation](scripts/generate-second.ts).
+- **Offline lifecycle management:** The build generates a service worker with a cache version derived from asset contents. Offline readiness is reported after required assets are present. App-cache replacement is separate from localStorage saves, and updates wait for existing tabs to close before activation. See [service-worker generation](scripts/sw.mjs).
+- **Persistent gameplay:** Versioned save keys retain moves, pencil marks, found words, and completion records. Replay resets the board while keeping its completion history. New floor-plan IDs preserve compatibility with archived story-case saves. See [storage](src/storage.ts).
+- **Validated book imports:** A custom CSV parser handles quoted commas, escaped quotes, multiline fields, BOM and CRLF. Import processing maps Goodreads metadata, normalizes values, identifies duplicate title/author pairs, and presents a preview before saving. Goodreads support is file compatibility, not an external API integration. See [book imports](src/book-import.ts).
+- **Interaction and recovery:** Keyboard and pointer controls, responsive grids, reduced-motion-aware completion feedback, and storage-failure messages support practical use across screen sizes. See [application interactions](src/main.ts).
+
+### Technology stack
+
+| Area | Implementation |
+| --- | --- |
+| Language | TypeScript with strict checking, ES2022 target, and ES modules |
+| Interface | HTML, CSS, SVG, DOM APIs, keyboard and pointer events |
+| Build tooling | Vite, TypeScript compiler, Node.js, npm and tsx |
+| Offline support | Service Worker, Cache API, MessageChannel and Web App Manifest |
+| Persistence | Versioned localStorage puzzle records and a separate book library |
+| Algorithms | Backtracking, constraint propagation/search, logical deduction, canonicalization and seeded generation |
+| File processing | Browser File API, custom CSV parsing, normalization and duplicate detection |
+| Tests | Node test runner and assertions; Playwright with Chrome |
+| Hosting configuration | Vercel static deployment |
+
+The application has no declared runtime npm dependencies. Development tools are listed in [package.json](package.json). It uses no application backend, cloud database, authentication service, or AI model.
+
+### Data flow
+
+```mermaid
+flowchart LR
+    Generators[Seeded content generators] --> Data[Bundled puzzle collections]
+    Data --> UI[TypeScript screens and interactions]
+    UI --> Rules[Puzzle rule modules]
+    UI --> Saves[Versioned localStorage]
+    Files[CSV or pasted books] --> Preview[Parse, validate, deduplicate and preview]
+    Preview --> Saves
+    Build[Vite production build] --> Worker[Content-versioned service worker]
+    Worker --> Cache[Offline asset cache]
+```
+
+### Test scope and boundaries
+
+The source defines **14 unit tests and 15 browser scenarios** across three unit-test files and seven browser-test files. One browser test declaration expands into separate Word Search and Sudoku scenarios.
+
+Checks cover puzzle validity and solution counting, logical grading, save round trips, replay behavior, import parsing, responsive gameplay, offline cold starts, and application-update preservation. See [unit tests](tests) and [browser tests](tests/browser).
+
+These counts describe defined tests, not a passing run or a coverage percentage. See [VERIFICATION.md](VERIFICATION.md) for historical verification notes. The upgrade scenario currently depends on the published app; browser configuration and one update-test path check also include Windows-specific assumptions. Physical-device behavior requires separate verification.
+
+User data remains local to the browser profile and origin. There is no cloud synchronization or backup, and saved-data validation is partial. Future work should prioritize stronger storage validation and recovery, portable upgrade fixtures, clearer UI module boundaries, and automated CI checks.
+
 ## Run locally
 
 ```sh
